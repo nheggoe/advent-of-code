@@ -1,7 +1,7 @@
 [tools]
 java = "liberica-25"
-scala = "3.9.0"
-sbt = "2.0.9"
+scala = "3.10.1"
+sbt = "2.1.2"
 gum = "latest"
 
 [tasks.clean-build]
