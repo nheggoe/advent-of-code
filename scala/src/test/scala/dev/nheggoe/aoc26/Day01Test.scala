@@ -29,4 +29,8 @@ class Day01Test extends FunSuite {
   test("partOne") {
     assertEquals(Day01.partOne, 186276)
   }
+
+  test("partTwo") {
+    assertEquals(Day01.partTwo, 193050)
+  }
 }

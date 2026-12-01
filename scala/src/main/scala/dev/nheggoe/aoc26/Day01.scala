@@ -1,14 +1,18 @@
 package dev.nheggoe.aoc26
 
 import dev.nheggoe.aoc.{AocDay, Input}
-import dev.nheggoe.aoc26.Day01.lines
 
 object Day01 extends AocDay(1) {
-  def partOne(using Input): Int =
+
+  def productOfThreeByFrequency(using Ordering[Int])(using Input): Int = {
     val counts = lines.groupMapReduce(_.toInt)(_ => 1)(_ + _)
-    val ranked = counts.toSeq.sortBy(_._2)(using Ordering.Int.reverse)
+    val ranked = counts.toSeq.sortBy(_._2)
     ranked.take(3).map(_._1).product
+  }
 
-  def partTwo(using Input): Any = ???
+  def partOne(using Input): Int =
+    productOfThreeByFrequency(using Ordering.Int.reverse)
 
+  def partTwo(using Input): Int =
+    productOfThreeByFrequency
 }
