@@ -5,6 +5,7 @@
 | 2015 | [Scala](scala/src/main/scala/dev/nheggoe/aoc15) |
 | 2024 | [Scala](scala/src/main/scala/dev/nheggoe/aoc24) |
 | 2025 | [Scala](scala/src/main/scala/dev/nheggoe/aoc25) |
+| 2026 | [Scala](scala/src/main/scala/dev/nheggoe/aoc26) |
 
 > [!IMPORTANT]
 > An AOC session token is required at the project root to fetch the puzzle input. \
