@@ -25,7 +25,7 @@ object Day13 extends AocDay(13) {
         .sliding(3)
         .map:
           case Seq(left, source, right) => f(source, left, right)
-          case _                        => sys.error("unreachable")
+          case _                        => unreachable
         .toList
     }
 
