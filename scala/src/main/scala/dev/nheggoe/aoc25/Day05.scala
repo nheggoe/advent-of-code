@@ -1,6 +1,6 @@
 package dev.nheggoe.aoc25
 
-import dev.nheggoe.aoc.{AocDay, Benchmark, Input, InputFetcher}
+import dev.nheggoe.aoc.{AocDay, Benchmark, Input}
 
 import scala.annotation.tailrec
 
@@ -24,8 +24,7 @@ object Day05 extends AocDay(5) {
     (ranges, ingredientIds)
   }
 
-  override def main(args: Array[String]): Unit = {
-    given Input = InputFetcher.fetchInput
+  override def main(args: Array[String]): Unit = withInput {
     logPartOne(Benchmark.run("Part one")(partOne))
     logPartTwo(Benchmark.run("Part two")(partTwo))
   }

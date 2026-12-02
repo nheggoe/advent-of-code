@@ -43,11 +43,13 @@ trait AocDay(n: Int)(using year: Year) {
   def partOne(using Input): Any
   def partTwo(using Input): Any
 
-  def main(args: Array[String]): Unit = {
-    given Input = InputFetcher.fetchInput
+  def main(args: Array[String]): Unit = withInput {
     logPartOne(partOne)
     logPartTwo(partTwo)
   }
+
+  protected def withInput(body: Input ?->{this} Unit): Unit =
+    body(using InputFetcher.fetchInput)
 
   def unreachable: Nothing = sys.error("unreachable")
 

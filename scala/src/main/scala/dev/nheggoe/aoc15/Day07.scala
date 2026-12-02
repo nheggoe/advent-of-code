@@ -1,6 +1,6 @@
 package dev.nheggoe.aoc15
 
-import dev.nheggoe.aoc.{AocDay, Input, InputFetcher}
+import dev.nheggoe.aoc.{AocDay, Input}
 import dev.nheggoe.aoc15.Day07.Source.*
 
 import scala.Conversion.into
@@ -13,8 +13,7 @@ object Day07 extends AocDay(7):
   extension (m: mutable.Map[Key, Value])(using Map[Destination, Source])
     def value(k: Key): Value = m.getOrElseUpdate(k, Source(k).eval)
 
-  override def main(args: Array[String]): Unit =
-    given Input = InputFetcher.fetchInput
+  override def main(args: Array[String]): Unit = withInput:
     logPartOne(partOne("a"))
     logPartOne(partTwo("a"))
 
