@@ -2,6 +2,9 @@ package dev.nheggoe.aoc25
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
+import scala.annotation.nowarn
+
+@nowarn("name=UnusedSymbol") // remove once it's finished
 object Day09 extends AocDay(9) {
 
   case class Point(x: Long, y: Long)
