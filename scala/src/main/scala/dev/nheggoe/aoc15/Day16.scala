@@ -99,11 +99,13 @@ object Day16 extends AocDay(16) {
 
     def matchFn(key: Key): (Option[Int], Option[Int]) -> Boolean = {
       val fn: (Option[Int], Option[Int]) -> Boolean = key match {
-        case Key.Cats | Key.Trees => { case (Some(a), Some(b)) =>
-          a > b
+        case Key.Cats | Key.Trees => {
+          case (Some(a), Some(b)) => a > b
+          case _                  => unreachable
         }
-        case Key.Pomeranians | Key.Goldfish => { case (Some(a), Some(b)) =>
-          a < b
+        case Key.Pomeranians | Key.Goldfish => {
+          case (Some(a), Some(b)) => a < b
+          case _                  => unreachable
         }
         case _ => _ == _
       }

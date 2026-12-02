@@ -49,6 +49,8 @@ trait AocDay(n: Int)(using year: Year) {
     logPartTwo(partTwo)
   }
 
+  def unreachable: Nothing = sys.error("unreachable")
+
   // =========== helpers ============
 
   protected def input(using i: Input): String = i.value
