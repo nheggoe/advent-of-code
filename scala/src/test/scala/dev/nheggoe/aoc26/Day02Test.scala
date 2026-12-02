@@ -20,12 +20,4 @@ class Day02Test extends FunSuite {
     assertEquals(partTwo(using "roygbvroygbvroygbv"), 103)
   }
 
-  test("optimal list is working") {
-    lazy val pattern: Seq[Int] = 1 :: 2 :: 3 :: 4 :: Nil
-    assertEquals(
-      pattern.rankedOptimalInstructions(1),
-      1 :: 4 :: 3 :: 2 :: Nil
-    )
-  }
-
 }

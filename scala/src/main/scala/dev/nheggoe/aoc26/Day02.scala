@@ -7,14 +7,11 @@ object Day02 extends AocDay(2) {
   val pattern: Seq[Char] = Seq('r', 'o', 'y', 'g', 'b', 'v')
 
   extension [T](seq: Seq[T])
-    def cycle: LazyList[T] = LazyList.continually(seq).flatten
-    def rankedOptimalInstructions(t: T): List[T] = {
-      cycle.dropWhile(_ != t).tail.take(seq.length).reverse.toList
-    }
+    private def cycle: LazyList[T] = LazyList.continually(seq).flatten
 
-  type Cursor[A] = St[A, LazyList[Char]]
+  private type Cursor[A] = St[A, LazyList[Char]]
 
-  def advanceTo(char: Char): Cursor[Int] = St { cursor =>
+  private def advanceTo(char: Char): Cursor[Int] = St { cursor =>
     val (prefix, rest) = cursor.tail.span(_ != char)
     (prefix.length + 1, rest)
   }
@@ -39,18 +36,16 @@ object Day02 extends AocDay(2) {
   def partTwo(using Input): Int = {
     LazyList
       .unfold((pattern.cycle, input.toList)) {
-        case (_, Nil) => None
-
-        case (cursor, instructions) =>
+        case (_, Nil)               => None
+        case (cursor, instructions) => {
           val program = for {
             candidates <- ranked
             instruction = candidates.find(instructions.contains).get
             steps <- advanceTo(instruction)
           } yield (steps, instructions.pop(instruction))
-
           val ((steps, remaining), rest) = program.run(cursor)
-
           Some((steps, (rest, remaining)))
+        }
       }
       .sum
   }
@@ -60,5 +55,4 @@ object Day02 extends AocDay(2) {
       case head :: tail if head == t => tail
       case head :: tail              => head :: tail.pop(t)
       case _                         => l
-
 }
