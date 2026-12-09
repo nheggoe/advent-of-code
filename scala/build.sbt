@@ -11,7 +11,8 @@ scalacOptions ++= Seq(
   "-Wvalue-discard",
   "-Wsafe-init",
   "-Yexplicit-nulls",
-  "-language:experimental.captureChecking"
+  "-language:experimental.captureChecking",
+  "-language:experimental.saferExceptions",
 )
 
 val toolkitVersion = "0.9.2"

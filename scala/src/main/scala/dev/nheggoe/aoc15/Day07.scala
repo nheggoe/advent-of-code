@@ -13,18 +13,16 @@ object Day07 extends AocDay(7):
   extension (m: mutable.Map[Key, Value])(using Map[Destination, Source])
     def value(k: Key): Value = m.getOrElseUpdate(k, Source(k).eval)
 
-  override def main(args: Array[String]): Unit = withInput:
-    logPartOne(partOne("a"))
-    logPartOne(partTwo("a"))
-
-  override def partOne(using Input): Map[Key, Value] =
+  def signals(using Input): Map[Key, Value] =
     given connections: Map[Destination, Source] = lines.toConnections
     simulate
 
-  override def partTwo(using Input): Map[Key, Value] =
+  override def partOne(using Input): Value = signals("a")
+
+  override def partTwo(using Input): Value =
     given connections: Map[Destination, Source] =
-      (lines :+ s"${partOne("a")} -> b").toConnections
-    simulate
+      (lines :+ s"$partOne -> b").toConnections
+    simulate("a")
 
   private def simulate(using
       connections: Map[Destination, Source]

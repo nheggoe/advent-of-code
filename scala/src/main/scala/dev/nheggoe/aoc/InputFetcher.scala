@@ -1,10 +1,6 @@
 package dev.nheggoe.aoc
 
-import sttp.client4.Response
 import sttp.client4.quick.*
-
-import java.nio.file.{Files, Path, Paths}
-import scala.jdk.CollectionConverters.*
 
 into opaque type Input = String
 
@@ -13,64 +9,53 @@ object Input:
 
   given Conversion[String, Input] = s => s
 
+final class InputUnavailable(reason: String) extends Exception(reason)
+
 object InputFetcher {
 
-  def fetchInput(using date: Date): Input = {
-    val inputFile = date.toPath
+  private val dotEnv = os.pwd / os.up / ".env"
 
-    if Files.exists(inputFile)
-    then Files.readString(inputFile)
+  def fetchInput(using date: Date): Input throws InputUnavailable = {
+    val cacheFile = date.cacheFile
+
+    if os.exists(cacheFile)
+    then os.read(cacheFile)
     else
-      val input = fetchFromInternet(date).body.stripLineEnd
-      if input.toLowerCase().contains("please log in")
-      then
-        throw IllegalStateException("Please refresh the AOC cookie in `.env`")
-      else println("Fetched puzzle input from internet")
-      saveToCache(inputFile, input)
+      val input = fetchFromInternet(date)
+      println("Fetched puzzle input from internet")
+      os.write(cacheFile, input, createFolders = true)
       input
   }
 
   extension (date: Date)
-    private def toPath: Path =
-      Path.of("cache", date.year.toDirectory, s"${date.day.toFileName}.txt")
+    private def cacheFile: os.Path =
+      val Date(year, day) = date
+      os.pwd / "cache" / year.value.toString / f"day${day.value}%02d.txt"
 
-  extension (year: Year)
-    private def toDirectory: String =
-      year.value.toString
-
-  extension (day: Day)
-    private def toFileName: String =
-      f"day${day.value}%02d"
-
-  private def fetchFromInternet(
-      date: Date
-  ): Response[String] = {
-    val token: String = readDotEnv().get("SESSION_TOKEN") match
-      case Some(t) => t
-      case None    =>
-        throw new IllegalStateException("SESSION_TOKEN not found in .env file")
-
+  private def fetchFromInternet(date: Date): String throws InputUnavailable = {
     val Date(year, day) = date
-    quickRequest
+    val response = quickRequest
       .get(uri"https://adventofcode.com/${year.value}/day/${day.value}/input")
-      .cookie("session", token)
+      .cookie("session", sessionToken)
       .send()
+
+    // Error pages come back as a normal body, which must never reach the cache.
+    if response.code.isSuccess then response.body.stripLineEnd
+    else
+      throw InputUnavailable(
+        s"adventofcode.com answered ${response.code} for ${year.value} day ${day.value}: " +
+          s"the puzzle is not unlocked yet, or SESSION_TOKEN in $dotEnv needs refreshing"
+      )
   }
 
-  private def saveToCache(cacheFile: Path, content: String): Unit = {
-    Files.createDirectories(cacheFile.getParent)
-    val _ = Files.writeString(cacheFile, content)
-  }
+  private def sessionToken: String throws InputUnavailable = {
+    if !os.exists(dotEnv) then throw InputUnavailable(s"$dotEnv not found")
 
-  private def readDotEnv(path: String = "../.env") = {
-    Files
-      .readAllLines(Paths.get(path))
-      .asScala
-      .filter(_.contains("="))
-      .map(_.split("=", 2))
-      .collect { case Array(k, v) =>
-        k.trim -> v.trim
+    os.read
+      .lines(dotEnv)
+      .collectFirst {
+        case s"$key=$value" if key.trim == "SESSION_TOKEN" => value.trim
       }
-      .toMap
+      .getOrElse(throw InputUnavailable(s"SESSION_TOKEN not found in $dotEnv"))
   }
 }

@@ -2,7 +2,7 @@ package dev.nheggoe
 package aoc15
 
 import dev.nheggoe.aoc.Input
-import dev.nheggoe.aoc15.Day07.partOne
+import dev.nheggoe.aoc15.Day07.signals
 import munit.FunSuite
 
 class Day07Test extends FunSuite {
@@ -27,7 +27,7 @@ class Day07Test extends FunSuite {
       "x" -> 123,
       "y" -> 456
     )
-    assertEquals(partOne, expected)
+    assertEquals(signals, expected)
   }
 
 }

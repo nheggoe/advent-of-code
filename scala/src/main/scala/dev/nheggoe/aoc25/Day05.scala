@@ -1,6 +1,6 @@
 package dev.nheggoe.aoc25
 
-import dev.nheggoe.aoc.{AocDay, Benchmark, Input}
+import dev.nheggoe.aoc.{AocDay, Input}
 
 import scala.annotation.tailrec
 
@@ -22,11 +22,6 @@ object Day05 extends AocDay(5) {
       .map(_.toLong)
       .toSeq
     (ranges, ingredientIds)
-  }
-
-  override def main(args: Array[String]): Unit = withInput {
-    logPartOne(Benchmark.run("Part one")(partOne))
-    logPartTwo(Benchmark.run("Part two")(partTwo))
   }
 
   def partOne(using Input): Int = {

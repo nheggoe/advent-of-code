@@ -11,10 +11,11 @@ run = "sbt 'cleanFull; compile'"
 run = "sbt runAll"
 
 [tasks.aoc]
-description = "Run a solution. Usage: mise run aoc [year] [day] — args bypass the picker (e.g. 25 9, 2025 09, aoc25 Day09)"
+description = "Run a solution. Usage: mise run aoc [year] [day] [--bench] — args bypass the picker (e.g. 25 9, 2025 09, aoc25 Day09)"
 usage = '''
 arg "[year]" help="Year: 25, 2025 or aoc25"
 arg "[day]" help="Day: 9, 09 or Day09"
+flag "--bench" help="Also time each part after printing its answer"
 complete "year" run="ls '{{config_root}}'/src/main/scala/dev/nheggoe | grep -Eo '^aoc[0-9]+' | cut -c4-"
 complete "day" run="ls '{{config_root}}'/src/main/scala/dev/nheggoe/aoc$(printf %s {% raw %}{{words[PREV]}}{% endraw %} | tail -c 2) 2>/dev/null | grep -Eo '^Day[0-9]+' | cut -c4-"
 '''
@@ -56,5 +57,7 @@ fi
 target="dev.nheggoe.$year.$day"
 gum style --foreground 212 "Running $target"
 # sbtn prints a JDK native-access warning when stdin is a TTY (sbt/sbt#7634)
-exec sbt -Dsbt.color=always "runMain $target" </dev/null
+bench=""
+[ "${usage_bench:-false}" = true ] && bench=" --bench"
+exec sbt -Dsbt.color=always "runMain $target$bench" </dev/null
 """

@@ -32,10 +32,9 @@ final case class St[A, S](run: S -> (value: A, state: S)):
 
 /** Base for every solution.
   *
-  * Extending `AocDay(n)` makes the day number an ambient `given Day`, fetches
-  * the puzzle [[input]] from the package's `given Year` plus that day, and
-  * provides a `main` that prints both parts. Subclasses only implement
-  * [[partOne]] / [[partTwo]]; override `main` for custom output (e.g. timing).
+  * Extending `AocDay(n)` makes the day number an ambient `given Day`, fetches the puzzle [[input]]
+  * from the package's `given Year` plus that day, and provides a `main` that prints both parts.
+  * Subclasses only implement [[partOne]] / [[partTwo]]; pass `--bench` to also time each part.
   */
 trait AocDay(n: Int)(using year: Year) {
   given Date(year, Day(n))
@@ -43,13 +42,29 @@ trait AocDay(n: Int)(using year: Year) {
   def partOne(using Input): Any
   def partTwo(using Input): Any
 
-  def main(args: Array[String]): Unit = withInput {
-    logPartOne(partOne)
-    logPartTwo(partTwo)
+  final def main(args: Array[String]): Unit =
+    try solve(benchmark = args.contains("--bench"))(using InputFetcher.fetchInput)
+    catch
+      case e: InputUnavailable =>
+        Console.err.println(f"[$year Day$n%02d] no input: ${e.getMessage}")
+        sys.exit(1)
+
+  private def solve(benchmark: Boolean)(using Input): Unit = {
+    report("partOne", benchmark)(partOne)
+    report("partTwo", benchmark)(partTwo)
   }
 
-  protected def withInput(body: Input ?->{this} Unit): Unit =
-    body(using InputFetcher.fetchInput)
+  private def report(label: String, benchmark: Boolean)(ans: => Any): Unit = {
+    val prefix = f"[$year Day$n%02d.$label] "
+    evaluate(ans) match
+      case Outcome.Answer(v) =>
+        println(prefix + v)
+        // Benchmarked outside evaluate: the warm-up alone outlasts the timeout.
+        if benchmark then println(prefix + Benchmark.run()(ans))
+      case Outcome.TimedOut =>
+        println(s"${prefix}timed out (> ${timeoutSeconds}s)")
+      case Outcome.Todo => println(s"$prefix???")
+  }
 
   def unreachable: Nothing = sys.error("unreachable")
 
@@ -59,40 +74,39 @@ trait AocDay(n: Int)(using year: Year) {
   protected def lines(using i: Input): Vector[String] =
     input.linesIterator.toVector
 
-  extension [T](f: T => T)
-    def iter(n: Int, z: T): T = Iterator.iterate(z)(f).drop(n).next()
-
-  def logPartOne(ans: => Any): Unit = tryLog(prefix("partOne"), ans)
-
-  def logPartTwo(ans: => Any): Unit = tryLog(prefix("partTwo"), ans)
-
-  private def prefix(label: String) = f"[$year Day$n%02d.$label] "
+  extension [T](f: T => T) def iter(n: Int, z: T): T = Iterator.iterate(z)(f).drop(n).next()
 
   protected def timeoutSeconds: Int = 4
 
-  /** Evaluates `x` on a daemon thread, aborting after
-    * [[AocDay.timeoutSeconds]].
+  // `Future.get` redeclared with `throws`: saferExceptions can't see Java's
+  // checked exceptions, so calling it directly inside `evaluate`'s try leaves
+  // the synthesized `CanThrow` unused and trips -Wunused.
+  private def await[A](
+      future: Future[A],
+      seconds: Int
+  ): A throws TimeoutException | ExecutionException =
+    future.get(seconds, TimeUnit.SECONDS)
+
+  /** Evaluates `x` on the common pool, giving up after [[timeoutSeconds]].
     *
-    * A timed-out computation can't be forcibly killed on the JVM (cancellation
-    * is cooperative), but the worker is a daemon so it never blocks JVM exit;
-    * `shutdownNow` interrupts it on a best-effort basis.
+    * A timed-out computation can't be forcibly killed on the JVM (cancellation is cooperative), so
+    * it is abandoned: the pool's threads are daemons and never block JVM exit.
     */
-  private def tryLog(prefix: String, x: => Any): Unit = {
-    print(prefix)
-    val executor = Executors.newSingleThreadExecutor: r =>
-      val t = Thread(r, f"$year-Day$n%02d")
-      t.setDaemon(true)
-      t
+  private def evaluate(x: => Any): Outcome =
     try
-      val future = executor.submit[Any](() => x)
-      println(future.get(timeoutSeconds, TimeUnit.SECONDS))
+      Outcome.Answer(
+        await(CompletableFuture.supplyAsync(() => x), timeoutSeconds)
+      )
     catch
-      case _: TimeoutException =>
-        println(s"timed out (> ${timeoutSeconds}s)")
+      case _: TimeoutException   => Outcome.TimedOut
       case e: ExecutionException =>
         e.getCause match
-          case _: NotImplementedError => println("???")
+          case _: NotImplementedError => Outcome.Todo
           case cause                  => throw cause
-    finally executor.shutdownNow(): Unit
+
+  private enum Outcome {
+    case Answer(value: Any)
+    case TimedOut
+    case Todo
   }
 }
