@@ -2,7 +2,7 @@ package dev.nheggoe.aoc15
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day10 extends AocDay(10) {
+object Day10 extends AocDay[Int](10) {
 
   private type Run = (char: Char, count: Int)
 
@@ -31,10 +31,10 @@ object Day10 extends AocDay(10) {
     sb.result()
   }
 
-  override def partOne(using Input): Any =
+  override def partOne(using Input): Answer =
     lookAndSay.iter(40, input).length
 
-  override def partTwo(using Input): Any =
+  override def partTwo(using Input): Answer =
     lookAndSay.iter(50, input).length
 
 }

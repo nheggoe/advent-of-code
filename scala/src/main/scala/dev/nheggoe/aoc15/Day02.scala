@@ -1,7 +1,7 @@
 package dev.nheggoe.aoc15
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day02 extends AocDay(2) {
+object Day02 extends AocDay[Int](2) {
 
   def surfaceArea(l: Int, w: Int, h: Int): Int = {
     val sides = Seq(l * w, w * h, h * l)
@@ -21,11 +21,11 @@ object Day02 extends AocDay(2) {
     }
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     input.linesIterator.map(parseDimentions).map(surfaceArea).sum
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     input.linesIterator.map(parseDimentions).map(ribbonLength).sum
   }
 

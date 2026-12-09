@@ -2,7 +2,7 @@ package dev.nheggoe.aoc15
 
 import dev.nheggoe.aoc.{AocDay, Input, St}
 
-object Day15 extends AocDay(15) {
+object Day15 extends AocDay[Long](15) {
 
   case class Ingredient(
       capacity: Int,
@@ -77,11 +77,11 @@ object Day15 extends AocDay(15) {
 
   }
 
-  def partOne(using Input): Long =
+  def partOne(using Input): Answer =
     val ingredients = lines.map(Ingredient(_)).toList
     splits(100, ingredients.size).map(ingredients.mix).map(_.score).max
 
-  def partTwo(using Input): Long =
+  def partTwo(using Input): Answer =
     val ingredients = lines.map(Ingredient(_)).toList
     val scores = for {
       combination <- splits(100, ingredients.size)

@@ -2,7 +2,7 @@ package dev.nheggoe.aoc24
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day02 extends AocDay(2) {
+object Day02 extends AocDay[Int](2) {
 
   def parseLine(line: String): Report = {
     val levels = line.split("\\s+").map(_.toInt)
@@ -29,10 +29,10 @@ object Day02 extends AocDay(2) {
       }
   }
 
-  def partOne(using Input): Int =
+  def partOne(using Input): Answer =
     input.split("\n").map(parseLine).count(_.isSafe)
 
-  def partTwo(using Input): Int =
+  def partTwo(using Input): Answer =
     input.split("\n").map(parseLine).count(_.isDampenedSafe)
 
 }

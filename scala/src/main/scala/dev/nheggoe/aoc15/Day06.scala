@@ -2,7 +2,7 @@ package dev.nheggoe.aoc15
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day06 extends AocDay(6) {
+object Day06 extends AocDay[Long](6) {
 
   case class Grid(
       lights: Array[Array[Int]] = Array.fill(1000)(Array.fill(1000)(0))
@@ -51,13 +51,13 @@ object Day06 extends AocDay(6) {
     def totalBrightness: Long = lights.flatten.map(_.toLong).sum
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     val grid = Grid()
     input.linesIterator.foreach(grid.execInsPartOne)
-    grid.countLit
+    grid.countLit.toLong
   }
 
-  def partTwo(using Input): Long = {
+  def partTwo(using Input): Answer = {
     val grid = Grid()
     input.linesIterator.foreach(grid.execInsPartTwo)
     grid.totalBrightness

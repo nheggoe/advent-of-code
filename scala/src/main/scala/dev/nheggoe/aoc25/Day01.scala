@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input}
 
 import scala.util.matching.Regex
 
-object Day01 extends AocDay(1) {
+object Day01 extends AocDay[Int](1) {
 
   private val pattern: Regex = """(\w)(\d+)""".r
 
@@ -35,12 +35,12 @@ object Day01 extends AocDay(1) {
     }.toSeq
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     val nums = stringToSeq(input)
     nums.scan(50)(updatePosition).count(_ == 0)
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     val rotations = stringToSeq(input)
     val positions = rotations.scanLeft(50)(updatePosition)
     positions

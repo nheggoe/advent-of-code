@@ -1,7 +1,7 @@
 package dev.nheggoe.aoc15
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day13 extends AocDay(13) {
+object Day13 extends AocDay[Int](13) {
 
   type People = String
   case class Rule(source: People, nextTo: People, value: Int)
@@ -46,13 +46,13 @@ object Day13 extends AocDay(13) {
   extension (ps: Set[People])
     def allArrangements: List[List[People]] = ps.toList.permutations.toList
 
-  override def partOne(using Input): Int =
+  override def partOne(using Input): Answer =
     val rules = lines.map(_.parseRule)
     val table = rules.groupBy(_.source)
     val f = calculateHappiness(table)
     allPeople(rules).allArrangements.map(_.toHappiness(f).sum).max
 
-  override def partTwo(using Input): Int =
+  override def partTwo(using Input): Answer =
     val rules = lines.map(_.parseRule)
     val table = rules.groupBy(_.source)
     val f = calculateHappiness(table)

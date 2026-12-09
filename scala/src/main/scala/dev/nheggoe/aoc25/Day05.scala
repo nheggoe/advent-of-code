@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input}
 
 import scala.annotation.tailrec
 
-object Day05 extends AocDay(5) {
+object Day05 extends AocDay[Long](5) {
 
   def parseInput(
       input: String
@@ -24,12 +24,12 @@ object Day05 extends AocDay(5) {
     (ranges, ingredientIds)
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     val (ranges, ingredientIds) = parseInput(input)
     val uniqueRanges = removeRedundantRanges(ranges)
-    ingredientIds.count(id =>
-      uniqueRanges.exists(range => range._1 <= id && id <= range._2)
-    )
+    ingredientIds
+      .count(id => uniqueRanges.exists(range => range._1 <= id && id <= range._2))
+      .toLong
   }
 
   def removeRedundantRanges(ranges: Seq[(Long, Long)]): Seq[(Long, Long)] = {
@@ -61,7 +61,7 @@ object Day05 extends AocDay(5) {
     (math.min(aStart, bStart), math.max(aEnd, bEnd))
   }
 
-  def partTwo(using Input): Long = {
+  def partTwo(using Input): Answer = {
     val (ranges, _) = parseInput(input)
     removeRedundantRanges(ranges)
       .map(range => range._2 - range._1 + 1)

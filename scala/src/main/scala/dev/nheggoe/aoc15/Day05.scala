@@ -2,13 +2,13 @@ package dev.nheggoe.aoc15
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day05 extends AocDay(5) {
+object Day05 extends AocDay[Int](5) {
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     input.linesIterator.count(isNiceStringPartOne)
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     input.linesIterator.count(isNiceStringPartTwo)
   }
 

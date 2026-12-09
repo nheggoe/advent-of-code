@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input}
 
 import java.security.MessageDigest
 
-object Day04 extends AocDay(4) {
+object Day04 extends AocDay[Int](4) {
 
   extension (s: String) {
     def md5: String = {
@@ -16,11 +16,11 @@ object Day04 extends AocDay(4) {
     }
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     findKey(input, "00000")
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     findKey(input, "000000")
   }
 

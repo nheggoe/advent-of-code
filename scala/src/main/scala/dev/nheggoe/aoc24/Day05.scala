@@ -4,20 +4,20 @@ import dev.nheggoe.aoc.{AocDay, Input}
 
 import scala.collection.mutable.ArrayBuffer
 
-object Day05 extends AocDay(5) {
+object Day05 extends AocDay[Int](5) {
 
   def parseInput(input: String): (Seq[String], Seq[String]) = {
     input.linesIterator.filterNot(_.isBlank).toSeq.partition(_.contains('|'))
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     pageSeq(input)
       .filter(seq => isValid(seq, indexMap(input)))
       .map(seq => seq(seq.size / 2))
       .sum
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     val ruleIndex = indexMap(input)
     pageSeq(input)
       .filterNot(isValid(_, ruleIndex))

@@ -32,12 +32,12 @@ class Day09Test extends FunSuite {
   }
 
   test("partOne") {
-    val expected = Some(605)
+    val expected = 605
     assertEquals(partOne, expected)
   }
 
   test("partTwo") {
-    val longest = Some(982)
+    val longest = 982
     assertEquals(partTwo, longest)
   }
 }

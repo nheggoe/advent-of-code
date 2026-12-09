@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input}
 
 import scala.collection.immutable.NumericRange
 
-object Day02 extends AocDay(2) {
+object Day02 extends AocDay[BigInt](2) {
 
   def parseInput(input: String): Array[NumericRange.Inclusive[BigInt]] = {
     input.strip
@@ -18,7 +18,7 @@ object Day02 extends AocDay(2) {
       }
   }
 
-  def partOne(using Input): BigInt = {
+  def partOne(using Input): Answer = {
     parseInput(input).flatMap(_.filter(isRepeatedTwice)).sum
   }
 
@@ -32,7 +32,7 @@ object Day02 extends AocDay(2) {
     }
   }
 
-  def partTwo(using Input): BigInt = {
+  def partTwo(using Input): Answer = {
     parseInput(input).flatMap(_.filter(isInvalidId)).sum
   }
 

@@ -6,7 +6,7 @@ import scala.annotation.tailrec
 import scala.compiletime.asMatchable
 import scala.util.chaining.scalaUtilChainingOps
 
-object Day08 extends AocDay(8) {
+object Day08 extends AocDay[Long](8) {
 
   def parseInput(input: String): Seq[Point] = {
     input.linesIterator.collect { case s"$x,$y,$z" =>
@@ -31,7 +31,7 @@ object Day08 extends AocDay(8) {
       .pipe(math.sqrt)
   }
 
-  def partOne(using Input): Long = partOne(input, 1000)
+  def partOne(using Input): Answer = partOne(input, 1000)
 
   def partOne(input: String, connection: Int): Long = {
     val points = parseInput(input)
@@ -48,7 +48,7 @@ object Day08 extends AocDay(8) {
     unionFind.size.toSeq.sorted.reverse.take(3).product
   }
 
-  def partTwo(using Input): Long = {
+  def partTwo(using Input): Answer = {
     val points = parseInput(input)
     val indexes = points.zipWithIndex.toMap
     val unionFind = UnionFind(points.size)

@@ -2,7 +2,7 @@ package dev.nheggoe.aoc24
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day04 extends AocDay(4) {
+object Day04 extends AocDay[Int](4) {
 
   case class Matrix(data: Seq[Seq[Char]]) {
 
@@ -94,12 +94,12 @@ object Day04 extends AocDay(4) {
     }
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     val matrix = Matrix.fromLines(input.split("\n").toSeq)
     matrix.countWord("XMAS")
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     val matrix = Matrix.fromLines(input.split("\n").toSeq)
     val target = "MAS"
     val matrices = matrix.fromA()

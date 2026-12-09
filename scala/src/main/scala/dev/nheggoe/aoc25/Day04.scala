@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input}
 
 import scala.annotation.tailrec
 
-object Day04 extends AocDay(4) {
+object Day04 extends AocDay[Int](4) {
 
   case class Position(row: Int, column: Int) {
     def adjacentPositions: Set[Position] = {
@@ -30,12 +30,12 @@ object Day04 extends AocDay(4) {
     }.toSet
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     val rolls = parseInput(input)
     collectRemovableRolls(rolls).size
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     @tailrec
     def loop(rolls: Set[Position], acc: Int = 0): Int = {
       val removableRolls = collectRemovableRolls(rolls)

@@ -20,7 +20,7 @@ class Day05Test extends FunSuite {
   given Input = input
 
   test("Part one example") {
-    val expected = 3
+    val expected = 3L
     assertEquals(Day05.partOne, expected)
   }
 

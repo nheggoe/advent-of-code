@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input, St}
 
 import scala.annotation.tailrec
 
-object Day16 extends AocDay(16) {
+object Day16 extends AocDay[Int](16) {
   // Sue 1: children: 1, cars: 8, vizslas: 7
   // --  ^             ^
 
@@ -159,11 +159,11 @@ object Day16 extends AocDay(16) {
     perfumes = Some(1),
   )
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     lines.map(Aunt(_)).find(_.matches).map(_.id).getOrElse(-1)
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     lines
       .map(Aunt(_))
       .find(_.outdatedRetroencabulatorMatches)

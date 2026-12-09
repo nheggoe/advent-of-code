@@ -2,7 +2,7 @@ package dev.nheggoe.aoc25
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day06 extends AocDay(6) {
+object Day06 extends AocDay[Long](6) {
 
   def parseInput(input: String): Seq[Seq[String]] = {
     val spacing = input.linesIterator.toSeq.last
@@ -24,7 +24,7 @@ object Day06 extends AocDay(6) {
       .transpose
   }
 
-  def partOne(using Input): Long = {
+  def partOne(using Input): Answer = {
     val instructions = parseInput(input)
     instructions.map { ins =>
       val nums = ins.take(ins.size - 1).map(_.strip).map(_.toLong)
@@ -36,7 +36,7 @@ object Day06 extends AocDay(6) {
     }.sum
   }
 
-  def partTwo(using Input): Long = {
+  def partTwo(using Input): Answer = {
     val instructions = parseInput(input)
     instructions.map { ins =>
       val nums = ins

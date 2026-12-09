@@ -2,7 +2,7 @@ package dev.nheggoe.aoc15
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day12 extends AocDay(12) {
+object Day12 extends AocDay[Int](12) {
 
   extension (json: ujson.Value)
     private def readNum: List[Int] =
@@ -24,8 +24,8 @@ object Day12 extends AocDay(12) {
         case ujson.Arr(a) => a.toList.flatMap(_.readNumIgnoreRed)
         case _            => Nil
 
-  override def partOne(using Input): Int = ujson.read(input).readNum.sum
+  override def partOne(using Input): Answer = ujson.read(input).readNum.sum
 
-  override def partTwo(using Input): Any =
+  override def partTwo(using Input): Answer =
     ujson.read(input).readNumIgnoreRed.sum
 }

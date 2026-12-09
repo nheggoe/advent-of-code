@@ -2,7 +2,7 @@ package dev.nheggoe.aoc26
 
 import dev.nheggoe.aoc.{AocDay, Input, St}
 
-object Day02 extends AocDay(2) {
+object Day02 extends AocDay[Int](2) {
 
   val pattern: Seq[Char] = Seq('r', 'o', 'y', 'g', 'b', 'v')
 
@@ -20,7 +20,7 @@ object Day02 extends AocDay(2) {
     (cursor.tail.take(pattern.length).reverse.toList, cursor)
   }
 
-  def partOne(using Input): Int = {
+  def partOne(using Input): Answer = {
     val initial: Cursor[Int] = St(s => (0, s))
     input.toSeq
       .foldLeft(initial) { (acc, instruction) =>
@@ -33,7 +33,7 @@ object Day02 extends AocDay(2) {
       .value
   }
 
-  def partTwo(using Input): Int = {
+  def partTwo(using Input): Answer = {
     LazyList
       .unfold((pattern.cycle, input.toList)) {
         case (_, Nil)               => None

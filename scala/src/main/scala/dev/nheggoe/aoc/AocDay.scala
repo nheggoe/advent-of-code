@@ -36,11 +36,12 @@ final case class St[A, S](run: S -> (value: A, state: S)):
   * from the package's `given Year` plus that day, and provides a `main` that prints both parts.
   * Subclasses only implement [[partOne]] / [[partTwo]]; pass `--bench` to also time each part.
   */
-trait AocDay(n: Int)(using year: Year) {
+trait AocDay[A <: Int | Long | BigInt | String](n: Int)(using year: Year) {
   given Date(year, Day(n))
+  type Answer = A
 
-  def partOne(using Input): Any
-  def partTwo(using Input): Any
+  def partOne(using Input): Answer
+  def partTwo(using Input): Answer
 
   final def main(args: Array[String]): Unit =
     try solve(benchmark = args.contains("--bench"))(using InputFetcher.fetchInput)
@@ -54,10 +55,10 @@ trait AocDay(n: Int)(using year: Year) {
     report("partTwo", benchmark)(partTwo)
   }
 
-  private def report(label: String, benchmark: Boolean)(ans: => Any): Unit = {
+  private def report(label: String, benchmark: Boolean)(ans: => A): Unit = {
     val prefix = f"[$year Day$n%02d.$label] "
     evaluate(ans) match
-      case Outcome.Answer(v) =>
+      case Outcome.Solved(v) =>
         println(prefix + v)
         // Benchmarked outside evaluate: the warm-up alone outlasts the timeout.
         if benchmark then println(prefix + Benchmark.run()(ans))
@@ -94,7 +95,7 @@ trait AocDay(n: Int)(using year: Year) {
     */
   private def evaluate(x: => Any): Outcome =
     try
-      Outcome.Answer(
+      Outcome.Solved(
         await(CompletableFuture.supplyAsync(() => x), timeoutSeconds)
       )
     catch
@@ -105,7 +106,7 @@ trait AocDay(n: Int)(using year: Year) {
           case cause                  => throw cause
 
   private enum Outcome {
-    case Answer(value: Any)
+    case Solved(value: Any)
     case TimedOut
     case Todo
   }

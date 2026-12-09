@@ -2,7 +2,7 @@ package dev.nheggoe.aoc15
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day09 extends AocDay(9) {
+object Day09 extends AocDay[Int](9) {
 
   type Location = String
   case class Path(from: Location, to: Location, distance: Int)
@@ -47,14 +47,14 @@ object Day09 extends AocDay(9) {
     yield route
   }
 
-  override def partOne(using Input): Any = {
+  override def partOne(using Input): Answer = {
     for path <- visitAllPaths
     yield path.map(_.distance).sum
-  }.sorted.headOption
+  }.min
 
-  override def partTwo(using Input): Any = {
+  override def partTwo(using Input): Answer = {
     for path <- visitAllPaths
     yield path.map(_.distance).sum
-  }.sorted.reverse.headOption
+  }.max
 
 }

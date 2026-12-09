@@ -5,7 +5,7 @@ import dev.nheggoe.aoc.{AocDay, Input}
 import scala.annotation.nowarn
 
 @nowarn("name=UnusedSymbol") // remove once it's finished
-object Day09 extends AocDay(9) {
+object Day09 extends AocDay[Long](9) {
 
   case class Point(x: Long, y: Long)
 
@@ -20,7 +20,7 @@ object Day09 extends AocDay(9) {
     }.toSeq
   }
 
-  def partOne(using Input): Long = {
+  def partOne(using Input): Answer = {
     val points = parseInput(input)
     points
       .combinations(2)
@@ -29,7 +29,7 @@ object Day09 extends AocDay(9) {
       .max
   }
 
-  def partTwo(using Input): Long = {
+  def partTwo(using Input): Answer = {
     val points = parseInput(input)
     val isInHexagonPred = isInHexagon(points)
     ???

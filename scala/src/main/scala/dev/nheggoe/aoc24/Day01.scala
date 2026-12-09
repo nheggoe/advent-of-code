@@ -3,7 +3,7 @@ package dev.nheggoe.aoc24
 import dev.nheggoe.aoc.{AocDay, Input}
 
 /** @see `https://adventofcode.com/2024/day/1` */
-object Day01 extends AocDay(1) {
+object Day01 extends AocDay[Int](1) {
 
   private def leftAndRight(input: String): (Seq[Int], Seq[Int]) = {
     val (a, b) = input
@@ -15,7 +15,7 @@ object Day01 extends AocDay(1) {
     (a.sorted, b.sorted)
   }
 
-  def partOne(using Input): Int =
+  def partOne(using Input): Answer =
     val (left, right) = leftAndRight(input)
     left
       .zip(right)
@@ -24,7 +24,7 @@ object Day01 extends AocDay(1) {
       }
       .sum
 
-  def partTwo(using Input): Int =
+  def partTwo(using Input): Answer =
     val (left, right) = leftAndRight(input)
     left.map(n => right.count(_ == n) * n).sum
 }

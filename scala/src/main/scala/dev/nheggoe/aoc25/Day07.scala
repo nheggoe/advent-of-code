@@ -2,7 +2,7 @@ package dev.nheggoe.aoc25
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day07 extends AocDay(7) {
+object Day07 extends AocDay[Long](7) {
 
   def parseInput(input: String): (Int, Seq[Seq[Char]]) = {
     val start = input.linesIterator
@@ -35,14 +35,14 @@ object Day07 extends AocDay(7) {
     }
   }
 
-  def partOne(using Input): Long = {
+  def partOne(using Input): Answer = {
     val (start, lines) = parseInput(input)
     val width = lines.head.size
     val initial = Vector.fill(width)(0L).updated(start, 1L)
     simulateBeam(lines, initial)._2
   }
 
-  def partTwo(using Input): Long = {
+  def partTwo(using Input): Answer = {
     val (start, lines) = parseInput(input)
     val width = lines.head.size
     val initial = Vector.fill(width)(0L).updated(start, 1L)

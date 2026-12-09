@@ -6,7 +6,7 @@ import dev.nheggoe.aoc15.Day07.Source.*
 import scala.Conversion.into
 import scala.collection.mutable
 
-object Day07 extends AocDay(7):
+object Day07 extends AocDay[Int](7):
 
   private val register: mutable.Map[Key, Value] = mutable.Map.empty
 
@@ -17,9 +17,9 @@ object Day07 extends AocDay(7):
     given connections: Map[Destination, Source] = lines.toConnections
     simulate
 
-  override def partOne(using Input): Value = signals("a")
+  override def partOne(using Input): Answer = signals("a")
 
-  override def partTwo(using Input): Value =
+  override def partTwo(using Input): Answer =
     given connections: Map[Destination, Source] =
       (lines :+ s"$partOne -> b").toConnections
     simulate("a")

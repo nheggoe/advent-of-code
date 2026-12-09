@@ -5,12 +5,12 @@ import dev.nheggoe.aoc.{AocDay, Input}
 import scala.util.matching.Regex
 
 /** @see `https://adventofcode.com/2024/day/3` */
-object Day03 extends AocDay(3) {
+object Day03 extends AocDay[Long](3) {
   private val mulPattern: Regex = """mul\((\d+),(\d+)\)""".r
   private val allPattern: Regex =
     """(mul\((\d+),(\d+)\)|do\(\)|don't\(\))""".r
 
-  def partOne(using Input): Long =
+  def partOne(using Input): Answer =
     mulPattern
       .findAllIn(input)
       .map { case mulPattern(a, b) =>
@@ -18,7 +18,7 @@ object Day03 extends AocDay(3) {
       }
       .sum
 
-  def partTwo(using Input): Long = {
+  def partTwo(using Input): Answer = {
     val (_, res2) = allPattern
       .findAllIn(input)
       .foldLeft((true, 0: Long)) {

@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input, St}
 
 import scala.util.matching.Regex
 
-object Day14 extends AocDay(14) {
+object Day14 extends AocDay[Int](14) {
 
   enum Phase:
     case Flying(left: Int)
@@ -76,10 +76,10 @@ object Day14 extends AocDay(14) {
         case (r, score) => (r.name, score)
   }
 
-  override def partOne(using Input): Int =
+  override def partOne(using Input): Answer =
     lines.map(_.parseReindeer).map(_.totalDistance(raceDuration)).max
 
-  override def partTwo(using Input): Int = {
+  override def partTwo(using Input): Answer = {
     val reindeer = lines.map(_.parseReindeer)
     race(raceDuration, reindeer*).map(_.score).max
   }

@@ -4,7 +4,7 @@ import dev.nheggoe.aoc.{AocDay, Input}
 
 import scala.annotation.tailrec
 
-object Day11 extends AocDay(11) {
+object Day11 extends AocDay[String](11) {
 
   private lazy val validChars: Set[Char] =
     ('a' to 'z').toSet -- Set('i', 'o', 'l')
@@ -59,7 +59,7 @@ object Day11 extends AocDay(11) {
       go(s.increment)
   }
 
-  override def partOne(using Input): String = input.nextPassword
+  override def partOne(using Input): Answer = input.nextPassword
 
-  override def partTwo(using Input): String = partOne.nextPassword
+  override def partTwo(using Input): Answer = partOne.nextPassword
 }

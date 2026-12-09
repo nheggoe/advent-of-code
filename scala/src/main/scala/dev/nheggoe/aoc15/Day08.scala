@@ -2,7 +2,7 @@ package dev.nheggoe.aoc15
 
 import dev.nheggoe.aoc.{AocDay, Input}
 
-object Day08 extends AocDay(8) {
+object Day08 extends AocDay[Int](8) {
 
   extension (s: String)
     private def memLen: Int =
@@ -24,12 +24,12 @@ object Day08 extends AocDay(8) {
           case c :: rest    => c :: recur(rest)
       ('"' :: recur(s.toList) ++ "\"").mkString
 
-  override def partOne(using Input): Any =
+  override def partOne(using Input): Answer =
     val rawLength = lines.map(_.length).sum
     val memLength = lines.map(_.memLen).sum
     rawLength - memLength
 
-  override def partTwo(using Input): Any = {
+  override def partTwo(using Input): Answer = {
     for line <- lines
     yield line.escape.length
   }.sum - lines.map(_.length).sum
