@@ -14,7 +14,7 @@ object Day02 extends AocDay[Int](2) {
     ribbon + wrap
   }
 
-  def parseDimentions(line: String): (Int, Int, Int) = {
+  def parseDimensions(line: String): (Int, Int, Int) = {
     val pattern = """(\d+)x(\d+)x(\d+)""".r
     line match {
       case pattern(l, w, h) => (l.nn.toInt, w.nn.toInt, h.nn.toInt)
@@ -22,11 +22,11 @@ object Day02 extends AocDay[Int](2) {
   }
 
   def partOne(using Input): Answer = {
-    input.linesIterator.map(parseDimentions).map(surfaceArea).sum
+    input.linesIterator.map(parseDimensions).map(surfaceArea).sum
   }
 
   def partTwo(using Input): Answer = {
-    input.linesIterator.map(parseDimentions).map(ribbonLength).sum
+    input.linesIterator.map(parseDimensions).map(ribbonLength).sum
   }
 
 }
