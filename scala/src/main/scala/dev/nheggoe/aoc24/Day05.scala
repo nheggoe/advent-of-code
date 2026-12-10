@@ -33,7 +33,7 @@ object Day05 extends AocDay[Int](5) {
     val mutableCopy = ArrayBuffer.from(nums)
     val size = nums.size
 
-    for (i <- size - 1 to 1 by -1) {
+    for (i <- size - 1 `to` 1 `by` -1) {
       var mustComeAfter = ruleIndex.getOrElse(mutableCopy(i), Set.empty[Int])
       while mutableCopy.iterator.slice(0, i).exists(mustComeAfter) do {
         val temp = mutableCopy.remove(i)

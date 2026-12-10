@@ -85,7 +85,7 @@ trait AocDay[A <: Int | Long | BigInt | String](n: Int)(using year: Year) {
   private def await[A](
       future: Future[A],
       seconds: Int
-  ): A throws TimeoutException | ExecutionException =
+  ): A `throws` TimeoutException | ExecutionException =
     future.get(seconds, TimeUnit.SECONDS)
 
   /** Evaluates `x` on the common pool, giving up after [[timeoutSeconds]].

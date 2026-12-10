@@ -17,7 +17,7 @@ object Benchmark {
       val _ = block
     }
 
-    val times = (1 to runs).map { _ =>
+    val times = (1 `to` runs).map { _ =>
       val t0 = System.nanoTime()
       val _ = block
       (System.nanoTime() - t0) / 1e3

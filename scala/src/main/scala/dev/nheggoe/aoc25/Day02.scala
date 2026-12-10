@@ -13,7 +13,7 @@ object Day02 extends AocDay[BigInt](2) {
       .collect {
         case range if range.contains("-") =>
           range.split("-", 2) match {
-            case Array(start, end) => BigInt(start) to BigInt(end)
+            case Array(start, end) => BigInt(start) `to` BigInt(end)
           }
       }
   }
@@ -39,7 +39,7 @@ object Day02 extends AocDay[BigInt](2) {
   def isInvalidId(id: BigInt): Boolean = {
     val stringId = id.toString
     val length = stringId.length
-    val range = length / 2 to 1 by -1
+    val range = length / 2 `to` 1 `by` -1
     range.exists { len =>
       if length % len != 0 then false
       else {

@@ -72,7 +72,7 @@ object Day15 extends AocDay[Long](15) {
   def splits(total: Int, parts: Int): Iterator[List[Int]] = {
     if parts == 1 then Iterator(List(total))
     else
-      (0 to total).iterator.flatMap: i =>
+      (0 `to` total).iterator.flatMap: i =>
         splits(total - i, parts - 1).map(i :: _)
 
   }

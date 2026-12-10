@@ -7,7 +7,7 @@ import scala.annotation.tailrec
 object Day11 extends AocDay[String](11) {
 
   private lazy val validChars: Set[Char] =
-    ('a' to 'z').toSet -- Set('i', 'o', 'l')
+    ('a' `to` 'z').toSet -- Set('i', 'o', 'l')
 
   extension (c: Char) def increment: Char = (c.toInt + 1).toChar
 
@@ -28,7 +28,7 @@ object Day11 extends AocDay[String](11) {
 
     def containsTwoNonOverlappingPairs: Boolean = {
       for
-        n <- LazyList.from(2 to s.length - 2)
+        n <- LazyList.from(2 `to` s.length - 2)
         (fst, snd) = s.splitAt(n)
       yield (fst.containsPair, snd.containsPair)
     }.exists {

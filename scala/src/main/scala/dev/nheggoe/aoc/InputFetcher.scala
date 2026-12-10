@@ -15,7 +15,7 @@ object InputFetcher {
 
   private val dotEnv = os.pwd / os.up / ".env"
 
-  def fetchInput(using date: Date): Input throws InputUnavailable = {
+  def fetchInput(using date: Date): Input `throws` InputUnavailable = {
     val cacheFile = date.cacheFile
 
     if os.exists(cacheFile)
@@ -32,7 +32,7 @@ object InputFetcher {
       val Date(year, day) = date
       os.pwd / "cache" / year.value.toString / f"day${day.value}%02d.txt"
 
-  private def fetchFromInternet(date: Date): String throws InputUnavailable = {
+  private def fetchFromInternet(date: Date): String `throws` InputUnavailable = {
     val Date(year, day) = date
     val response = quickRequest
       .get(uri"https://adventofcode.com/${year.value}/day/${day.value}/input")
@@ -48,7 +48,7 @@ object InputFetcher {
       )
   }
 
-  private def sessionToken: String throws InputUnavailable = {
+  private def sessionToken: String `throws` InputUnavailable = {
     if !os.exists(dotEnv) then throw InputUnavailable(s"$dotEnv not found")
 
     os.read

@@ -20,7 +20,7 @@ object Day02 extends AocDay[Int](2) {
     private val allInRange: Boolean =
       pairs.forall { case (left, right) =>
         val difference = math.abs(left - right)
-        (1 to 3).contains(difference)
+        (1 `to` 3).contains(difference)
       }
     private def dampenedReport: Boolean =
       levels.indices.exists { index =>

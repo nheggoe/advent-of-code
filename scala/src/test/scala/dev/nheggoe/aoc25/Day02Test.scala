@@ -17,14 +17,14 @@ class Day02Test extends FunSuite {
   }
 
   test("Range 11-22") {
-    val range = 11 to 22
+    val range = 11 `to` 22
     val expected = 11 + 22
     val actual = range.filter(Day02.isRepeatedTwice).sum
     assertEquals(actual, expected)
   }
 
   test("Range 95-115") {
-    val range = 95 to 115
+    val range = 95 `to` 115
     val expected = 99
     val actual = range.filter(Day02.isRepeatedTwice).sum
     assertEquals(actual, expected)

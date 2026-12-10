@@ -24,7 +24,7 @@ object Day14 extends AocDay[Int](14) {
     }
 
     def distances(seconds: Int): Vector[Int] =
-      val program = (1 to seconds).foldLeft(
+      val program = (1 `to` seconds).foldLeft(
         St[Vector[Int], Phase](s => (Vector.empty, s))
       ) { (acc, _) =>
         for

@@ -18,7 +18,7 @@ class Day04Test extends FunSuite {
     assertEquals("a?b".variants, colors.map('a' :: _ :: 'b' :: Nil))
     assertEquals("ab?".variants, colors.map('a' :: 'b' :: _ :: Nil))
   }
- 
+
   List(
     "rgbrgbrgbr" -> 3,
     "?rv" -> 2,
@@ -31,5 +31,12 @@ class Day04Test extends FunSuite {
 
   test("partOne") {
     assertEquals(partOne, 16)
+  }
+
+  test("partTwo") {
+    assertEquals(
+      partTwo(using "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"),
+      16
+    )
   }
 }

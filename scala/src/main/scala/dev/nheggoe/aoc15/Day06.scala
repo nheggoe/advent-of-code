@@ -12,8 +12,8 @@ object Day06 extends AocDay[Long](6) {
 
     def updateCell(rs: Int, cs: Int, re: Int, ce: Int)(f: Int => Int): Unit = {
       for {
-        row <- rs to re
-        col <- cs to ce
+        row <- rs `to` re
+        col <- cs `to` ce
       } lights(row)(col) = f(lights(row)(col))
     }
 

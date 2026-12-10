@@ -32,7 +32,7 @@ object Day04 extends AocDay[Int](4) {
     }
 
     private def minimumInstruction: List[Char] = {
-      (1 to s.length).view.flatMap { n =>
+      (1 `to` s.length).view.flatMap { n =>
         val (seq, rest) = s.splitAt(n)
         seq.variants.find(rest.isRepeatOf)
       }.head

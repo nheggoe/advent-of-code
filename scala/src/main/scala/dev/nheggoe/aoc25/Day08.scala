@@ -60,7 +60,7 @@ object Day08 extends AocDay[Long](8) {
 
     def allConnected: Boolean = {
       val head = unionFind.find(0)
-      (1 until points.size).forall(unionFind.find(_) == head)
+      (1 `until` points.size).forall(unionFind.find(_) == head)
     }
 
     @tailrec
