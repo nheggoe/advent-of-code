@@ -1,6 +1,6 @@
 package dev.nheggoe.aoc15
 
-import dev.nheggoe.aoc15.Day10.{iter, lookAndSay}
+import dev.nheggoe.aoc15.Day10.*
 import munit.FunSuite
 
 class Day10Test extends FunSuite {
@@ -38,6 +38,6 @@ class Day10Test extends FunSuite {
   test("iter 5 times == fifth iteration") {
     val input = "1"
     val expected = "312211"
-    assertEquals(lookAndSay.iter(5, input), expected)
+    assertEquals(Iterator.iterate(input)(lookAndSay).drop(5).next(), expected)
   }
 }

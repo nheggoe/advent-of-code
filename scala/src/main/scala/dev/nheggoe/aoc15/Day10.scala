@@ -32,9 +32,9 @@ object Day10 extends AocDay[Int](10) {
   }
 
   override def partOne(using Input): Answer =
-    lookAndSay.iter(40, input).length
+    Iterator.iterate(input)(lookAndSay).drop(40).next().length
 
   override def partTwo(using Input): Answer =
-    lookAndSay.iter(50, input).length
+    Iterator.iterate(input)(lookAndSay).drop(50).next().length
 
 }

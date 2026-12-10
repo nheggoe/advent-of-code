@@ -36,7 +36,7 @@ object Day02 extends AocDay[Int](2) {
     LazyList
       .unfold((pattern.cycle, input.toList)) {
         case (_, Nil)               => None
-        case (cursor, instructions) => {
+        case (cursor, instructions) =>
           val program = for {
             candidates <- ranked
             instruction = candidates.find(instructions.contains).get
@@ -44,7 +44,6 @@ object Day02 extends AocDay[Int](2) {
           } yield (steps, instructions.pop(instruction))
           val ((steps, remaining), rest) = program.run(cursor)
           Some((steps, (rest, remaining)))
-        }
       }
       .sum
   }

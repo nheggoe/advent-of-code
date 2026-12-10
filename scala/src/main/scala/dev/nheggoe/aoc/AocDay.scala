@@ -55,7 +55,7 @@ trait AocDay[A <: Int | Long | BigInt | String](n: Int)(using year: Year) {
     report("partTwo", benchmark)(partTwo)
   }
 
-  private def report(label: String, benchmark: Boolean)(ans: => A): Unit = {
+  private def report(label: String, benchmark: Boolean)(ans: => Answer): Unit = {
     val prefix = f"[$year Day$n%02d.$label] "
     evaluate(ans) match
       case Outcome.Solved(v) =>
@@ -72,20 +72,17 @@ trait AocDay[A <: Int | Long | BigInt | String](n: Int)(using year: Year) {
   // =========== helpers ============
 
   protected def input(using i: Input): String = i.value
-  protected def lines(using i: Input): Vector[String] =
-    input.linesIterator.toVector
-
-  extension [T](f: T => T) def iter(n: Int, z: T): T = Iterator.iterate(z)(f).drop(n).next()
+  protected def lines(using i: Input): Vector[String] = input.linesIterator.toVector
 
   protected def timeoutSeconds: Int = 4
 
   // `Future.get` redeclared with `throws`: saferExceptions can't see Java's
   // checked exceptions, so calling it directly inside `evaluate`'s try leaves
   // the synthesized `CanThrow` unused and trips -Wunused.
-  private def await[A](
-      future: Future[A],
+  private def await(
+      future: Future[Answer],
       seconds: Int
-  ): A `throws` TimeoutException | ExecutionException =
+  ): Answer `throws` TimeoutException | ExecutionException =
     future.get(seconds, TimeUnit.SECONDS)
 
   /** Evaluates `x` on the common pool, giving up after [[timeoutSeconds]].
@@ -93,7 +90,7 @@ trait AocDay[A <: Int | Long | BigInt | String](n: Int)(using year: Year) {
     * A timed-out computation can't be forcibly killed on the JVM (cancellation is cooperative), so
     * it is abandoned: the pool's threads are daemons and never block JVM exit.
     */
-  private def evaluate(x: => Any): Outcome =
+  private def evaluate(x: => Answer): Outcome =
     try
       Outcome.Solved(
         await(CompletableFuture.supplyAsync(() => x), timeoutSeconds)
@@ -106,7 +103,7 @@ trait AocDay[A <: Int | Long | BigInt | String](n: Int)(using year: Year) {
           case cause                  => throw cause
 
   private enum Outcome {
-    case Solved(value: Any)
+    case Solved(value: Answer)
     case TimedOut
     case Todo
   }
