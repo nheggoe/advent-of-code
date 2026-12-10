@@ -6,8 +6,7 @@ object Day02 extends AocDay[Int](2) {
 
   val pattern: Seq[Char] = Seq('r', 'o', 'y', 'g', 'b', 'v')
 
-  extension [T](seq: Seq[T])
-    private def cycle: LazyList[T] = LazyList.continually(seq).flatten
+  extension [T](seq: Seq[T]) private def cycle: LazyList[T] = LazyList.continually(seq).flatten
 
   private type Cursor[A] = St[A, LazyList[Char]]
 

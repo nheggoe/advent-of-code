@@ -8,7 +8,7 @@ object Day10 extends AocDay[Int](10) {
 
   private def step(state: Option[Run], c: Char): (Option[Run], Option[Run]) = {
     state match
-      case None => (Some((char = c, count = 1)), None)
+      case None                             => (Some((char = c, count = 1)), None)
       case Some((char, count)) if char == c => (Some((char, count + 1)), None)
       case Some(done)                       => (Some(c, 1), Some(done))
   }

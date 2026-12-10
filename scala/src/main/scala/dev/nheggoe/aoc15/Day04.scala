@@ -26,9 +26,7 @@ object Day04 extends AocDay[Int](4) {
 
   private def findKey(input: String, prefix: String) = {
     val naturalNumbers = LazyList.iterate(1)(_ + 1)
-    naturalNumbers.find(num =>
-      (input + num.toString).md5.startsWith(prefix)
-    ) match {
+    naturalNumbers.find(num => (input + num.toString).md5.startsWith(prefix)) match {
       case Some(key) => key
       case None      => -1
     }

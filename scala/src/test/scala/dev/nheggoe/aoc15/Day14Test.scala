@@ -43,8 +43,8 @@ class Day14Test extends ScalaCheckSuite {
 
   property("during resting phase, distance will not change"):
     forAll: (r: Reindeer) =>
-      forAll(Gen.choose(r.flyDuration + 1, r.flyDuration + r.restDuration)):
-        seconds => r.totalDistance(seconds) == r.speed * r.flyDuration
+      forAll(Gen.choose(r.flyDuration + 1, r.flyDuration + r.restDuration)): seconds =>
+        r.totalDistance(seconds) == r.speed * r.flyDuration
 
   test("part one") {
     new TestData:

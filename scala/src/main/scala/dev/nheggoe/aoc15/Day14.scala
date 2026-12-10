@@ -62,13 +62,12 @@ object Day14 extends AocDay[Int](14) {
       rs: Reindeer*
   ): Vector[(name: String, score: Int)] = {
     val traces = rs.map(_.distances(seconds))
-    val scores = traces.transpose.foldLeft(Vector.fill(rs.length)(0)) {
-      case (scores, distances) =>
-        val lead = distances.max
-        scores.zip(distances).map {
-          case (score, distance) if distance == lead => score + 1
-          case (score, _)                            => score
-        }
+    val scores = traces.transpose.foldLeft(Vector.fill(rs.length)(0)) { case (scores, distances) =>
+      val lead = distances.max
+      scores.zip(distances).map {
+        case (score, distance) if distance == lead => score + 1
+        case (score, _)                            => score
+      }
     }
     rs.toVector
       .zip(scores)

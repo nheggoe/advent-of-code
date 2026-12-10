@@ -10,7 +10,7 @@ object Day04 extends AocDay[Int](4) {
       val rows = data.size
       val cols = data.head.size
 
-      Matrix(for { i <- -(cols - 1) `until` rows} yield {
+      Matrix(for { i <- -(cols - 1) `until` rows } yield {
         for {
           r <- data.indices
           c <- data.head.indices
@@ -23,7 +23,7 @@ object Day04 extends AocDay[Int](4) {
       val rows = data.size
       val cols = data.head.size
 
-      Matrix(for { i <- 0 `until` (rows + cols - 1)} yield {
+      Matrix(for { i <- 0 `until` (rows + cols - 1) } yield {
         for {
           r <- data.indices
           c <- data.head.indices
@@ -75,8 +75,8 @@ object Day04 extends AocDay[Int](4) {
             )
           then
             val matrix = Matrix(
-              for { a <- i - 1 `to` i + 1} yield {
-                for { b <- j - 1 `to` j + 1} yield {
+              for { a <- i - 1 `to` i + 1 } yield {
+                for { b <- j - 1 `to` j + 1 } yield {
                   data(a)(b)
                 }
               }
