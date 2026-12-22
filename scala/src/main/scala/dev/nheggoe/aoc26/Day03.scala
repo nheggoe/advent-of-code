@@ -14,18 +14,18 @@ object Day03 extends AocDay[Int](3) {
     def dimensions: (Int, Int) = (f.length, f.head.length)
     def apply(c: Coordinate): Option[Char] = Try { Some(f(c.row)(c.column)) }.getOrElse(None)
 
-    def isArtificial(coordinate: Coordinate, offset: Int): Boolean = {
-      coordinate.square(offset).forall(f(_).exists(_ == tree))
+    def isArtificial(coordinate: Coordinate, offset: Int | Offset): Boolean = {
+      val coords = offset match {
+        case n: Int    => coordinate.squareCorners(n)
+        case o: Offset => coordinate.squareCorners(o)
+      }
+      coords.forall(f(_).exists(_ == tree))
     }
 
-    def isArtificial(coordinate: Coordinate, offset: Offset): Boolean = {
-      coordinate.diag(offset).forall(f(_).exists(_ == tree))
-    }
-
-  type Offset = (row: Int, col: Int)
+  case class Offset(row: Int, col: Int)
   case class Coordinate(row: Int, column: Int):
-    def square(offset: Int): List[Coordinate] = diag((0, offset))
-    def diag(offset: Offset): List[Coordinate] = {
+    def squareCorners(distance: Int): List[Coordinate] = squareCorners(Offset(0, distance))
+    def squareCorners(offset: Offset): List[Coordinate] = {
       this ::
         Coordinate(row + offset.row, column + offset.col) ::
         Coordinate(row + offset.col, column - offset.row) ::
@@ -54,8 +54,7 @@ object Day03 extends AocDay[Int](3) {
       c = Coordinate(row, col)
       offsetRow <- 0 `until` maxRow - row
       offsetCol <- 0 `until` maxCol - col
-      offset = (offsetRow, offsetCol)
-      if offsetCol != 0 && forest.isArtificial(c, offset)
+      if offsetCol != 0 && forest.isArtificial(c, Offset(offsetRow, offsetCol))
     } yield (c, (offsetRow, offsetCol))
     forests.length
 }
