@@ -13,7 +13,17 @@ object Day05 extends AocDay[Int](5) {
       .next()
       .sum
   }
-  def partTwo(using Input): Answer = ???
+  def partTwo(using Input): Answer = {
+    val buttons = parseButtons.run(input).value
+    var maxElem = 0
+    Iterator
+      .iterate(Set(0))(seen => seen ++ seen.flatMap(n => buttons.map(press(n, _))))
+      .dropWhile(set => {
+        if set.size == maxElem then false else { maxElem = set.size; true }
+      })
+      .next()
+      .sum
+  }
 
   type Parser[A] = St[A, String]
   def parseButtons: Parser[List[Button]] = St { case s"${Buttons(bs)}" => (bs, "") }
@@ -60,7 +70,7 @@ object Day05 extends AocDay[Int](5) {
     }
   }
   def press(n: Int, button: Button): Int = {
-    button match {
+    val res = button match {
       case Button.Number(a)         => s"$n$a".toInt
       case Button.Multiply(factor)  => n * factor
       case Button.Divide(divisor)   => n / divisor
@@ -68,6 +78,7 @@ object Day05 extends AocDay[Int](5) {
       case Button.Octal             => n.toOctalString.toInt
       case Button.Backspace         => n / 10
     }
+    if res.toString.length > 4 then n else res
   }
 
   def eval(buttons: List[Button]): Int = buttons.foldLeft(0)(press)

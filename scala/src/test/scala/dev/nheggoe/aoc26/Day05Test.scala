@@ -57,4 +57,8 @@ class Day05Test extends FunSuite {
   test("partOne") {
     assertEquals(partOne, 4268)
   }
+
+  test("partTwo") {
+    assertEquals(partTwo, 35332647)
+  }
 }
