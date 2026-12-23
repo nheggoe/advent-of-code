@@ -1,8 +1,8 @@
 package dev.nheggoe.aoc26
 
 import dev.nheggoe.aoc.Input
+import dev.nheggoe.aoc26.Day05.*
 import dev.nheggoe.aoc26.Day05.Button.*
-import dev.nheggoe.aoc26.Day05.{Button, *}
 import munit.FunSuite
 
 class Day05Test extends FunSuite {
@@ -15,10 +15,10 @@ class Day05Test extends FunSuite {
     }
     assertEquals(
       buttons,
-      Number(9) ::
+      Append(9) ::
         Multiply(9) ::
         Divide(2) ::
-        Mapping(1, 9) ::
+        Replace(1, 9) ::
         Octal ::
         Backspace ::
         Nil
@@ -49,8 +49,8 @@ class Day05Test extends FunSuite {
     btn"[9][9][*9]" -> 891,
     btn"[9][9][9]" -> 999,
   ).foreach { (buttons, expected) =>
-    test(s"eval: $expected") {
-      assertEquals(eval(buttons), expected)
+    test(s"pressAll: $expected") {
+      assertEquals(pressAll(buttons), expected)
     }
   }
 
