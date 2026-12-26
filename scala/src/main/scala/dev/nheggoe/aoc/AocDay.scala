@@ -36,7 +36,7 @@ final case class St[A, S](run: S -> (value: A, state: S)):
   * from the package's `given Year` plus that day, and provides a `main` that prints both parts.
   * Subclasses only implement [[partOne]] / [[partTwo]]; pass `--bench` to also time each part.
   */
-trait AocDay[A <: Int | Long | BigInt | String](n: Int)(using year: Year) {
+trait AocDay[A](n: Int)(using year: Year) {
   given Date(year, Day(n))
   type Answer = A
 
