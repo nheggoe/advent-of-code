@@ -42,12 +42,4 @@ object Day06 extends AocDay[Int](6) {
       }
     }
   }
-
-//  extension (sc: StringContext)
-//    def edge(args: Any*): Edges = sc.s(args*) match {
-//      case s"${Edges(edges)}" => edges
-//      case other              => sys.error(s"not a edge definition: $other")
-//    }
-//
-//  def x(using Input) = {}
 }
